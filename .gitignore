@@ -1,0 +1,36 @@
+.vscode/
+build/
+benchmark/
+release/
+debug/
+test/
+*.vcd
+**/code_section.*
+**/__pycache__/
+*.log
+.devenv/
+
+# builds (binaries)
+test/
+debug/
+release/
+result
+
+# PROLEAD-SW temporary stuff
+*.bss
+*.data
+*.eh_frame
+*.fini
+*.fini_array
+*.init
+*.init_array
+*.init_array.00000
+*.randomness
+*.text
+*.text.startup
+*.ARM.exidx
+__pycache__/
+aes_rp_d1_binary.txt
+
+# nix
+.direnv

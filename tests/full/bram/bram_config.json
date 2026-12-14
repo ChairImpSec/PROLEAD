@@ -1,0 +1,82 @@
+{
+  "performance": {
+    "max_number_of_threads": "half",
+    "minimize_probing_sets": "no"
+  },
+  "simulation": {
+    "end_condition": {
+      "clock_cycles": 100
+    },
+    "end_wait_cycles": 2,
+    "expected_output": [
+      "{32'h$$$$$$$$}",
+      "{32'd1346269}"
+    ],
+    "groups": [
+      "4'h$",
+      "4'h0"
+    ],
+    "input_sequence": [
+      {
+        "signals": [
+          {
+            "name": "RST_N",
+            "value": "1'b0"
+          }
+        ],
+        "hold_for_cycles": 3
+      },
+      {
+        "signals": [
+          {
+            "name": "RST_N",
+            "value": "1'b1"
+          }
+        ]
+      }
+    ],
+    "number_of_clock_cycles": 5000,
+    "number_of_simulations": 64,
+    "number_of_simulations_per_step": 64,
+    "output_shares": [
+      "{getCurrent[31:0]}"
+    ],
+    "waveform_simulation": false,
+    "simulations_to_write": "0-1",
+    "waveform_simulation_included_signals":
+    {
+      "include":
+      {
+         "signals" : "(CLK)|(RST_N)|(getCurrent.*)",
+         "paths"   : "(CLK)|(RST_N)|(getCurrent.*)"
+      },
+      "exclude":
+      {
+        "signals": "this_string_will_not_appear",
+        "paths"  : "this_string_will_not_appear"
+      }
+     }
+  },
+  "hardware": {
+    "clock_signal_name": "CLK"
+  },
+  "side_channel_analysis": {
+    "order": 1,
+    "transitional_leakage": false,
+    "relaxed_model": false,
+    "clock_cycles": [
+      "1"
+    ],
+    "probe_placement":
+    {
+      "include":
+      {
+         "paths"   : "(\\\\dut_mem.ADDR_IN.*)"
+      },
+      "exclude":
+      {
+        "paths": "this_will_never_be_a_string"
+      }
+    }
+  }
+}
